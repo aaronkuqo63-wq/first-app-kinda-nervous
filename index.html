@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell">
+    <section class="phone-screen">
+      <header class="status-bar" aria-label="Phone status">
+        <time id="clock">9:41</time>
+        <div class="island"></div>
+        <div class="status-icons">
+          <svg viewBox="0 0 18 12" aria-label="Cellular signal"><path d="M1 10h2V8H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V1h-2z"/></svg>
+          <svg viewBox="0 0 16 12" aria-label="Wi-Fi"><path d="M8 10.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm-3.8-3A6 6 0 0 1 8 6c1.45 0 2.78.52 3.8 1.38l-1.35 1.35A4.2 4.2 0 0 0 8 7.9c-.9 0-1.73.28-2.42.76L4.2 7.5Zm-2.7-2.7A9.8 9.8 0 0 1 8 2.5c2.7 0 5.15 1.1 6.92 2.88L13.57 6.7A8.05 8.05 0 0 0 8 4.35c-2.1 0-4.12.8-5.62 2.25L1.5 5.25Z"/></svg>
+          <svg viewBox="0 0 25 12" aria-label="Battery"><rect x=".75" y=".75" width="20.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="16" height="6" rx="1.5"/><path d="M23 4v4c1 0 1.5-.7 1.5-2S24 4 23 4Z"/></svg>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Find your next step</h1>
+          </div>
+          <button class="avatar-button" aria-label="Open profile">
+            <span>AM</span>
+            <i></i>
+          </button>
+        </header>
+
+        <div id="homeView">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search jobs or courses" aria-label="Search jobs or courses">
+          <button id="filterButton" aria-label="Filter results">≡</button>
+        </div>
+
+        <section class="category-row" aria-label="Opportunity categories">
+          <button class="category active" data-category="All">All</button>
+          <button class="category" data-category="Internships">Internships</button>
+          <button class="category" data-category="Part-time">Part-time</button>
+          <button class="category" data-category="Courses">Courses</button>
+        </section>
+
+        <section class="featured-card">
+          <div class="featured-top"><span>FEATURED</span><button class="save-button" aria-label="Save opportunity">♡</button></div>
+          <h2>Digital Marketing<br>Intern</h2>
+          <div class="company-row"><span class="company-mark">N</span><div><strong>North Studio</strong><small>London · Hybrid</small></div></div>
+          <div class="featured-footer"><strong>£14/hr</strong><button class="view-job">View role</button></div>
+        </section>
+
+        <section class="opportunity-section">
+          <div class="section-heading"><h2>Popular near you</h2><button id="seeJobs">See all</button></div>
+          <div class="opportunity-list">
+            <article class="opportunity-item" data-category="Part-time">
+              <span class="company-icon mint">C</span><div class="opportunity-copy"><strong>Retail Assistant</strong><small>Common & Co · 2 km</small><b>Part-time · £12/hr</b></div><button class="save-button" aria-label="Save role">♡</button>
+            </article>
+            <article class="opportunity-item" data-category="Internships">
+              <span class="company-icon lilac">A</span><div class="opportunity-copy"><strong>Junior Design Intern</strong><small>Atelier Labs · Remote</small><b>Internship · Flexible</b></div><button class="save-button" aria-label="Save role">♡</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <div class="section-heading"><h2>Courses for you</h2><button id="seeCourses">See all</button></div>
+          <article class="course-card">
+            <div class="course-art"><span>01</span><div></div></div>
+            <div class="course-copy"><small>BEGINNER · 4 WEEKS</small><strong>Build Better Presentations</strong><button class="course-save">Explore course</button></div>
+          </article>
+        </section>
+        </div>
+        <div id="pageView" class="page-view" hidden></div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+        <button class="nav-item" data-tab="Jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 12h18"/></svg><span>Jobs</span></button>
+        <button class="nav-item scan-button" data-tab="Courses" aria-label="Courses"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm3 2v6c3 3 9 3 12 0v-6M21 8v7"/></svg></button>
+        <button class="nav-item" data-tab="Saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></button>
+        <button class="nav-item" data-tab="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg><span>Profile</span></button>
+      </nav>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
