@@ -22,6 +22,7 @@ body {
 }
 
 button { font: inherit; cursor: pointer; }
+[hidden], .hidden { display: none !important; }
 
 .phone-shell {
   width: 390px;
@@ -264,10 +265,13 @@ h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: 21px; letter-spac
 .listing-card .tags span { border-radius: 9px; padding: 6px 8px; color: #747a62; background: #edf2dc; font-size: 8px; }
 .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .course-tile { min-height: 172px; border-radius: 20px; padding: 10px; background: #f0eee8; }
-.course-tile .tile-art { height: 78px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: #7779ae; font-family: "Manrope", sans-serif; font-size: 24px; }
+.course-tile { position: relative; }
+.course-tile .save-button { position: absolute; z-index: 1; top: 16px; right: 16px; }
+.course-tile-open { width: 100%; padding: 0; border: 0; text-align: left; background: transparent; }
+.course-tile-open .tile-art { height: 78px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: #7779ae; font-family: "Manrope", sans-serif; font-size: 24px; }
 .course-tile:nth-child(2n) .tile-art { background: #b9a584; }
-.course-tile strong { display: block; margin: 9px 2px 3px; font-size: 11px; }
-.course-tile small { color: #999ba1; font-size: 8px; }
+.course-tile-open strong { display: block; margin: 9px 2px 3px; font-size: 11px; }
+.course-tile-open small { color: #999ba1; font-size: 8px; }
 .saved-empty { min-height: 180px; display: grid; place-items: center; text-align: center; border-radius: 24px; background: #f1efe9; color: #96999f; }
 .saved-empty strong { display: block; color: #555861; margin-bottom: 4px; }
 .profile-card { display: flex; align-items: center; gap: 12px; padding: 15px; border-radius: 22px; background: #d6ed91; }
@@ -279,6 +283,15 @@ h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: 21px; letter-spac
 .profile-menu button span { color: #9a9da4; }
 .detail-modal { position: absolute; left: 12px; right: 12px; bottom: 88px; z-index: 6; padding: 17px; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(38,40,46,.22); transform: translateY(130%); transition: .28s ease; }
 .detail-modal.show { transform: translateY(0); }
-.detail-modal h3 { margin: 0 0 7px; font-family: "Manrope", sans-serif; }
-.detail-modal p { color: #91949a; font-size: 10px; line-height: 1.5; }
-.detail-modal button { width: 100%; border: 0; border-radius: 12px; padding: 11px; color: #fff; background: #272a32; }
+.detail-modal h3 { margin: 0 30px 7px 0; font-family: "Manrope", sans-serif; }
+.detail-modal p { color: #737780; font-size: 11px; line-height: 1.5; }
+.detail-modal .modal-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%; color: #555861; background: #f1efe9; font-size: 20px; }
+.detail-modal .modal-action, .detail-modal .modal-secondary { width: 100%; border: 0; border-radius: 12px; padding: 11px; color: #fff; background: #272a32; }
+.detail-modal .modal-secondary { margin-bottom: 8px; color: #343740; background: #f1efe9; }
+.detail-modal .modal-content { margin: 12px 0; }
+.detail-modal .demo-note { display: block; margin-top: 9px; color: #999ba1; text-align: center; font-size: 9px; }
+.filter-field { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; color: #555861; font-size: 11px; font-weight: 600; }
+.filter-field select, .filter-field input { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #e8e6e0; border-radius: 10px; color: var(--ink); background: #fff; font: inherit; font-weight: 400; }
+.check-field { display: flex; align-items: center; gap: 9px; padding: 8px 0; color: #555861; font-size: 12px; }
+.listing-details { border: 0; padding: 0; color: #686a9e; background: transparent; font-size: 10px; font-weight: 700; }
+.course-tile-open:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #686a9e; outline-offset: 2px; }
