@@ -40,6 +40,71 @@ button { font: inherit; cursor: pointer; }
   border-radius: 44px;
   background: var(--paper);
 }
+.phone-screen.intro-background { background: #fff; }
+.phone-screen.intro-background::before {
+  position: absolute;
+  inset: -24px;
+  z-index: 1;
+  background-image:
+    linear-gradient(to bottom, transparent 37%, rgba(255, 255, 255, .76) 44%, #fff 48%, #fff 52%, rgba(255, 255, 255, .76) 56%, transparent 63%),
+    linear-gradient(90deg, transparent 0%, transparent 5%, rgba(136, 138, 196, .38) 18%, rgba(200, 239, 103, .24) 34%, rgba(136, 138, 196, .16) 50%, rgba(200, 239, 103, .28) 66%, rgba(136, 138, 196, .36) 82%, transparent 95%, transparent 100%),
+    linear-gradient(to bottom, #888ac4 0%, #bfc0e2 24%, #e8e7f2 39%, #fff 47%, #fff 53%, #edf4d4 64%, #dce8a9 78%, #c8ef67 100%);
+  background-size: 100% 100%, 200% 100%, 100% 100%;
+  background-position: 0 0, 0 50%, 0 0;
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  content: "";
+  animation: background-flow 20s linear infinite;
+  transition: transform .58s cubic-bezier(.72, 0, .28, 1);
+  will-change: background-position, transform;
+}
+.phone-screen.intro-background::after {
+  position: absolute;
+  inset: -24px auto -24px 0;
+  width: calc(400% + 192px);
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(200, 239, 103, .95) 0 3.3px, transparent 4.4px),
+    radial-gradient(circle at 22% 24%, rgba(200, 239, 103, .78) 0 2.4px, transparent 3.5px),
+    radial-gradient(circle at 37% 14%, rgba(200, 239, 103, .9) 0 4px, transparent 5px),
+    radial-gradient(circle at 54% 26%, rgba(200, 239, 103, .82) 0 2.8px, transparent 3.8px),
+    radial-gradient(circle at 70% 9%, rgba(200, 239, 103, .92) 0 3.6px, transparent 4.6px),
+    radial-gradient(circle at 84% 21%, rgba(200, 239, 103, .76) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 96% 12%, rgba(200, 239, 103, .9) 0 4.2px, transparent 5.2px),
+    radial-gradient(circle at 3% 82%, rgba(136, 138, 196, .9) 0 3.4px, transparent 4.4px),
+    radial-gradient(circle at 25% 94%, rgba(136, 138, 196, .78) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 39% 78%, rgba(136, 138, 196, .94) 0 4.1px, transparent 5.1px),
+    radial-gradient(circle at 61% 90%, rgba(136, 138, 196, .9) 0 3.7px, transparent 4.7px),
+    radial-gradient(circle at 76% 96%, rgba(136, 138, 196, .8) 0 2.8px, transparent 3.8px),
+    radial-gradient(circle at 96% 81%, rgba(136, 138, 196, .92) 0 4.2px, transparent 5.2px);
+  background-size: 25% 100%;
+  background-position: 0 0;
+  background-repeat: repeat-x;
+  content: "";
+  animation: dots-flow 20s linear infinite;
+  pointer-events: none;
+  transition: transform .58s cubic-bezier(.72, 0, .28, 1), opacity .58s ease, filter .58s ease;
+  will-change: translate, transform;
+}
+.phone-screen.intro-background.swiping::before {
+  opacity: .24;
+  filter: blur(16px);
+  transform: translate3d(var(--swipe-x), var(--swipe-y), 0) scale(1.5);
+  transition: transform .58s cubic-bezier(.72, 0, .28, 1), filter .58s ease, opacity .58s ease;
+}
+.phone-screen.intro-background.swiping::after {
+  opacity: .24;
+  filter: blur(8px);
+  transform: translate3d(var(--swipe-x), var(--swipe-y), 0) scale(1.5);
+}
+.phone-screen.welcome-active .entry-view { background: transparent; }
+@keyframes background-flow {
+  from { background-position: 0 0, 0 50%, 0 0; }
+  to { background-position: 0 0, -200% 50%, 0 0; }
+}
+@keyframes dots-flow {
+  from { translate: 0 0; }
+  to { translate: -50% 0; }
+}
 
 .status-bar {
   position: relative;
@@ -67,6 +132,68 @@ button { font: inherit; cursor: pointer; }
 .status-icons { display: flex; align-items: center; gap: 5px; }
 .status-icons svg { width: 16px; height: 12px; fill: currentColor; }
 .status-icons svg:last-child { width: 24px; }
+
+.entry-view {
+  position: absolute;
+  inset: 48px 0 0;
+  z-index: 3;
+  overflow-y: auto;
+  padding: 14px 22px 24px;
+  background: var(--paper);
+  scrollbar-width: none;
+}
+.entry-view::-webkit-scrollbar { display: none; }
+.entry-topbar { position: relative; z-index: 12; height: 42px; display: flex; align-items: center; justify-content: space-between; }
+.entry-back { border: 0; padding: 8px 0 8px 12px; color: #6b6d74; background: transparent; font-size: 12px; }
+.language-picker { position: relative; margin-left: auto; }
+.language-toggle { min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid rgba(38, 40, 48, .1); border-radius: 12px; padding: 0 9px; color: #454750; background: rgba(251, 250, 247, .72); }
+.language-globe { width: 20px; height: 20px; display: grid; place-items: center; }
+.language-globe svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.language-icon, .language-label { display: none; }
+.language-icon { width: 20px; height: 20px; place-items: center; border-radius: 7px; color: #292b2f; background: var(--green); font-size: 8px; font-weight: 800; letter-spacing: -.3px; }
+.language-label { font-size: 10px; font-weight: 600; }
+.phone-screen:not(.welcome-active) .language-globe { display: none; }
+.phone-screen:not(.welcome-active) .language-icon { display: grid; }
+.phone-screen:not(.welcome-active) .language-label { display: block; }
+.language-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; min-width: 112px; padding: 4px; border: 1px solid rgba(38, 40, 48, .08); border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(34, 36, 44, .14); }
+.language-menu button { width: 100%; min-height: 34px; border: 0; border-radius: 8px; padding: 0 10px; color: #555861; background: transparent; text-align: left; font-size: 11px; }
+.language-menu button[aria-pressed="true"] { color: #262830; background: #f0f1e8; font-weight: 700; }
+.welcome-screen { position: absolute; inset: 0; touch-action: none; user-select: none; cursor: grab; }
+.welcome-screen:active { cursor: grabbing; }
+.welcome-screen:focus-visible { outline: 2px solid #5f61b6; outline-offset: -8px; border-radius: 32px; }
+.welcome-screen.swipe-exit { opacity: 0; transform: translate3d(var(--swipe-x), var(--swipe-y), 0); transition: transform .58s cubic-bezier(.72, 0, .28, 1), opacity .42s ease; }
+.welcome-brand { position: absolute; z-index: 1; top: 46.5%; left: 50%; display: flex; align-items: center; gap: 10px; color: #202128; transform: translate(-50%, -50%); text-shadow: 0 1px 14px rgba(251, 250, 247, .45); }
+.welcome-brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: #252a1d; background: var(--green); font-family: "Manrope", sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -1px; }
+.welcome-brand-name { font-family: "Manrope", sans-serif; font-size: 31px; font-weight: 800; letter-spacing: -1.3px; }
+.catchphrase-placeholder { position: absolute; z-index: 1; top: 52.5%; right: 22px; left: 22px; margin: 0; color: #3f424b; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .2px; text-shadow: 0 1px 10px rgba(251, 250, 247, .75); }
+.swipe-instruction { position: absolute; z-index: 1; right: 22px; bottom: 40px; left: 22px; color: #3f424b; text-align: center; font-size: 11px; font-weight: 700; text-shadow: 0 1px 10px rgba(251, 250, 247, .75); }
+.entry-eyebrow { margin: 0 0 7px; color: #85896e; font-size: 9px; font-weight: 800; letter-spacing: 1.15px; }
+.login-screen h1 { max-width: 310px; margin: 0; font-family: "Manrope", sans-serif; font-size: 28px; line-height: 1.12; letter-spacing: -1.25px; }
+.login-intro { margin: 7px 0 17px; color: #85878c; font-size: 12px; line-height: 1.55; }
+.entry-primary { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 15px; color: #fff; background: #272a32; font-size: 12px; font-weight: 700; text-decoration: none; }
+.entry-primary span { color: var(--green); font-size: 17px; }
+.entry-preview { border: 0; padding: 0; color: #5d609f; background: transparent; font-size: inherit; font-weight: 700; }
+.entry-preview { display: block; margin: 14px auto 0; color: #85878c; font-size: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.login-screen { padding-top: 21px; }
+.login-screen h1 { font-size: 28px; }
+.login-intro { margin: 7px 0 17px; }
+.role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: #efeee9; }
+.role-switch button, .auth-mode button { min-height: 39px; border: 0; border-radius: 11px; color: #8d8e94; background: transparent; font-size: 10px; font-weight: 600; }
+.role-switch button.selected { color: #262830; background: #fff; box-shadow: 0 2px 8px rgba(30,32,36,.07); }
+.account-note { min-height: 31px; margin: 10px 2px 13px; color: #96979c; font-size: 10px; line-height: 1.5; }
+.auth-mode { display: flex; gap: 18px; margin: 0 0 10px; border-bottom: 1px solid #eae8e2; }
+.auth-mode button { position: relative; min-height: 36px; border-radius: 0; }
+.auth-mode button.selected { color: #2b2d33; }
+.auth-mode button.selected::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; border-radius: 2px; background: #7477b2; content: ""; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; margin: 11px 0; color: #555861; font-size: 10px; font-weight: 700; }
+.auth-field input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #e8e6e0; border-radius: 12px; outline: 0; color: var(--ink); background: #fff; font: inherit; font-size: 11px; font-weight: 400; }
+.auth-field input::placeholder { color: #b0b0b3; }
+.forgot-password { display: block; margin: 2px 0 15px auto; border: 0; padding: 4px 0; color: #62659f; background: transparent; font-size: 10px; font-weight: 600; }
+.auth-submit { min-height: 46px; }
+.auth-message { min-height: 0; margin: 0; color: #765d31; font-size: 10px; line-height: 1.45; }
+.auth-message:not(:empty) { margin-top: 10px; padding: 9px 10px; border-radius: 10px; background: #f5f0e2; }
+.auth-disclaimer { margin: 13px 8px 0; color: #a0a0a3; text-align: center; font-size: 9px; line-height: 1.5; }
+.login-screen .entry-preview { margin-top: 12px; }
 
 .app-content {
   height: calc(100% - 48px);
@@ -281,8 +408,16 @@ h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: 21px; letter-spac
 .profile-menu { margin-top: 12px; }
 .profile-menu button { width: 100%; height: 58px; display: flex; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid #eeece7; background: transparent; font-size: 12px; }
 .profile-menu button span { color: #9a9da4; }
-.detail-modal { position: absolute; left: 12px; right: 12px; bottom: 88px; z-index: 6; padding: 17px; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(38,40,46,.22); transform: translateY(130%); transition: .28s ease; }
-.detail-modal.show { transform: translateY(0); }
+.settings-back { margin: 0 0 12px -3px; border: 0; padding: 5px 3px; color: #62659f; background: transparent; font-size: 11px; font-weight: 600; }
+.settings-intro { margin: 0 0 18px; color: #85878c; font-size: 11px; line-height: 1.5; }
+.settings-group { margin-top: 20px; }
+.settings-group h3 { margin: 0 2px 5px; color: #96989f; font-size: 9px; letter-spacing: 1px; }
+.settings-group .profile-menu { margin-top: 0; }
+.settings-group .profile-menu button span { font-size: 10px; }
+.language-setting { height: 58px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eeece7; font-size: 12px; }
+.language-setting select { border: 0; padding: 8px 0 8px 8px; color: #6b6d74; background: transparent; font: inherit; font-size: 11px; text-align: right; }
+.detail-modal { position: absolute; left: 12px; right: 12px; bottom: 88px; z-index: 6; padding: 17px; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(38,40,46,.22); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .16s ease, visibility 0s linear .16s; }
+.detail-modal.show { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .16s ease, visibility 0s; }
 .detail-modal h3 { margin: 0 30px 7px 0; font-family: "Manrope", sans-serif; }
 .detail-modal p { color: #737780; font-size: 11px; line-height: 1.5; }
 .detail-modal .modal-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%; color: #555861; background: #f1efe9; font-size: 20px; }
@@ -295,3 +430,9 @@ h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: 21px; letter-spac
 .check-field { display: flex; align-items: center; gap: 9px; padding: 8px 0; color: #555861; font-size: 12px; }
 .listing-details { border: 0; padding: 0; color: #686a9e; background: transparent; font-size: 10px; font-weight: 700; }
 .course-tile-open:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #686a9e; outline-offset: 2px; }
+
+@keyframes login-arrive {
+  from { opacity: 0; transform: translate3d(var(--login-from-x, 0px), var(--login-from-y, 0px), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.login-screen:not([hidden]) { animation: login-arrive .36s ease-out both; }
